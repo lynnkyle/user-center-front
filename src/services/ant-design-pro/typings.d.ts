@@ -2,32 +2,29 @@
 /* eslint-disable */
 
 declare namespace API {
-  type CurrentUser = {
+  type User = {
+    id?: number;
     name?: string;
-    avatar?: string;
-    userid?: string;
-    email?: string;
-    signature?: string;
-    title?: string;
-    group?: string;
-    tags?: { key?: string; label?: string }[];
-    notifyCount?: number;
-    unreadCount?: number;
-    country?: string;
-    access?: string;
-    geographic?: {
-      province?: { label?: string; key?: string };
-      city?: { label?: string; key?: string };
-    };
-    address?: string;
+    account?: string;
+    avatarUrl?: string;
+    gender?: number;
     phone?: string;
+    email?: string;
+    role?: number;
+    status?: number;
+    isDelete?: number;
+    createTime?: Date;
   };
+
+  type RegisterResult = number;
 
   type LoginResult = {
     status?: string;
     type?: string;
     currentAuthority?: string;
   };
+
+  type LogoutResult = number;
 
   type PageParams = {
     current?: number;
@@ -62,9 +59,17 @@ declare namespace API {
   };
 
   type LoginParams = {
-    username?: string;
-    password?: string;
+    userAccount?: string;
+    userPassword?: string;
     autoLogin?: boolean;
+    type?: string;
+  };
+
+  type RegisterParams = {
+    userAccount?: string;
+    userPassword?: string;
+    checkPassword?: string;
+    userCode?: string;
     type?: string;
   };
 
