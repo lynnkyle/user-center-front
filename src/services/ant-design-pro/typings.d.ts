@@ -12,6 +12,7 @@ declare namespace API {
     email?: string;
     role?: number;
     status?: number;
+    code?: string;
     isDelete?: number;
     createTime?: Date;
   };

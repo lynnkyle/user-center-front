@@ -71,6 +71,10 @@ const columns: ProColumns<API.User>[] = [
     }
   },
   {
+    title: '校验编码',
+    dataIndex: 'code'
+  },
+  {
     title: '创建时间',
     dataIndex: 'createTime',
     valueType: 'dateTime'
