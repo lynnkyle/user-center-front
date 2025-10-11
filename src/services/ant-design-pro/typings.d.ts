@@ -2,6 +2,32 @@
 /* eslint-disable */
 
 declare namespace API {
+
+  type LoginParams = {
+    userAccount?: string;
+    userPassword?: string;
+    autoLogin?: boolean;
+    type?: string;
+  };
+
+  type RegisterParams = {
+    userAccount?: string;
+    userPassword?: string;
+    checkPassword?: string;
+    userCode?: string;
+    type?: string;
+  };
+
+  /*
+    对接后端的通用返回类
+  */
+  type BaseResponse<T> = {
+    code: number;
+    message: string;
+    data: T;
+    description: string;
+  }
+
   type User = {
     id?: number;
     name?: string;
@@ -57,30 +83,6 @@ declare namespace API {
   type FakeCaptcha = {
     code?: number;
     status?: string;
-  };
-
-  type LoginParams = {
-    userAccount?: string;
-    userPassword?: string;
-    autoLogin?: boolean;
-    type?: string;
-  };
-
-  type RegisterParams = {
-    userAccount?: string;
-    userPassword?: string;
-    checkPassword?: string;
-    userCode?: string;
-    type?: string;
-  };
-
-  type ErrorResponse = {
-    /** 业务约定的错误码 */
-    errorCode: string;
-    /** 业务上的错误信息 */
-    errorMessage?: string;
-    /** 业务上的请求是否成功 */
-    success?: boolean;
   };
 
   type NoticeIconList = {
