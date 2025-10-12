@@ -8,7 +8,6 @@ import {history, Link} from 'umi';
 import defaultSettings from '../config/defaultSettings';
 import {RequestConfig} from "@@/plugin-request/request";
 import {currentUser as queryCurrentUser} from "@/services/ant-design-pro/api";
-
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
 const registerPath = '/user/register'
@@ -20,7 +19,13 @@ export const initialStateConfig = {
 
 /** 全局网络请求 */
 export const request: RequestConfig = {
-  timeout: 10000
+  timeout: 10000,
+  // responseInterceptors:[
+  //   (response) => {
+  //     console.log('全局响应拦截器', response);
+  //     return response;
+  //   }
+  // ]
 };
 
 // 用户用户态

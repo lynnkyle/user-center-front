@@ -1,6 +1,6 @@
 // @ts-ignore
 /* eslint-disable */
-import request from 'umi-request';
+import {request} from 'umi'
 
 /** 注册接口 POST /api/user/register */
 export async function register(body: API.LoginParams, options?: { [key: string]: any }) {
