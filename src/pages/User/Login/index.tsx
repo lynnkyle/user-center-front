@@ -34,7 +34,6 @@ const Login: React.FC = () => {
     }
   };
   const handleSubmit = async (values: API.LoginParams) => {
-    try {
       // 登录
       const user = await login({
         ...values,
@@ -55,10 +54,6 @@ const Login: React.FC = () => {
       }
       // 如果失败去设置用户错误信息
       setUserLoginState(user);
-    } catch (error) {
-      const defaultLoginFailureMessage = '登录失败，请重试！';
-      message.error(defaultLoginFailureMessage);
-    }
   };
   const {status, type: loginType} = userLoginState;
   return (

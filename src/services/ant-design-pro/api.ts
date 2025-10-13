@@ -1,10 +1,8 @@
-// @ts-ignore
-/* eslint-disable */
-import {request} from 'umi'
+import request from "umi"
 
 /** 注册接口 POST /api/user/register */
 export async function register(body: API.LoginParams, options?: { [key: string]: any }) {
-  return request<API.BaseResponse<API.RegisterResult>>('/api/user/register/', {
+  return request<API.RegisterResult>('/api/user/register/', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -16,7 +14,7 @@ export async function register(body: API.LoginParams, options?: { [key: string]:
 
 /** 登录接口 POST /api/user/login */
 export async function login(body: API.LoginParams, options?: { [key: string]: any }) {
-  return request<API.BaseResponse<API.LoginResult>>('/api/user/login/', {
+  return request<API.LoginResult>('/api/user/login/', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -28,7 +26,7 @@ export async function login(body: API.LoginParams, options?: { [key: string]: an
 
 /** 退出登录接口 POST /api/user/logout */
 export async function logout(options?: { [key: string]: any }) {
-  return request<API.BaseResponse<API.LogoutResult>>('/api/user/logout', {
+  return request<API.LogoutResult>('/api/user/logout', {
     method: 'POST',
     ...(options || {}),
   });
@@ -36,7 +34,7 @@ export async function logout(options?: { [key: string]: any }) {
 
 /** 获取当前用户 GET /api/user/current */
 export async function currentUser(options?: { [key: string]: any }) {
-  return request<API.BaseResponse<API.User>>('/api/user/current', {
+  return request<API.User>('/api/user/current', {
     method: 'GET',
     ...(options || {}),
   });
@@ -44,7 +42,7 @@ export async function currentUser(options?: { [key: string]: any }) {
 
 /** 搜索用户 POST /api/user/search */
 export async function searchUser(options?: { [key: string]: any }) {
-  return request<API.BaseResponse<API.User[]>>('/api/user/search', {
+  return request<API.User[]>('/api/user/search', {
     method: 'GET',
     ...(options || {}),
   });

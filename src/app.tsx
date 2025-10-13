@@ -6,8 +6,9 @@ import {PageLoading, SettingDrawer} from '@ant-design/pro-components';
 import type {RunTimeLayoutConfig} from 'umi';
 import {history, Link} from 'umi';
 import defaultSettings from '../config/defaultSettings';
-import {RequestConfig} from "@@/plugin-request/request";
 import {currentUser as queryCurrentUser} from "@/services/ant-design-pro/api";
+import {RequestConfig} from "@@/plugin-request/request";
+
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
 const registerPath = '/user/register'
@@ -19,13 +20,7 @@ export const initialStateConfig = {
 
 /** 全局网络请求 */
 export const request: RequestConfig = {
-  timeout: 10000,
-  // responseInterceptors:[
-  //   (response) => {
-  //     console.log('全局响应拦截器', response);
-  //     return response;
-  //   }
-  // ]
+  timeout: 10000
 };
 
 // 用户用户态

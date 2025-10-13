@@ -17,27 +17,19 @@ const Register: React.FC = () => {
       message.error('两次输入的密码不一致！');
       return;
     }
-    try {
-      // 注册
-      const res = await register(values);
-
-      if (res.code === 20000) {
-        const defaultLoginSuccessMessage = '注册成功！';
-        message.success(defaultLoginSuccessMessage);
-        /** 此方法会跳转到 redirect 参数所在的位置 */
-        if (!history) return;
-        const {query} = history.location;
-        history.push({
-          pathname: '/user/login',
-          query
-        });
-        return;
-      } else {
-        throw new Error(res.description)
-      }
-    } catch (error: any) {
-      const err = error as unknown as API.BaseResponse<any>;
-      message.error(err?.message || '注册失败');
+    // 注册
+    const id = await register(values);
+    if (id) {
+      const defaultLoginSuccessMessage = '注册成功！';
+      message.success(defaultLoginSuccessMessage);
+      /** 此方法会跳转到 redirect 参数所在的位置 */
+      if (!history) return;
+      const {query} = history.location;
+      history.push({
+        pathname: '/user/login',
+        query
+      });
+      return;
     }
   };
   return (
