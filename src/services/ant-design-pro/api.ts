@@ -1,4 +1,4 @@
-import request from "umi"
+import request from '@/plugins/GlobalRequest'
 
 /** 注册接口 POST /api/user/register */
 export async function register(body: API.LoginParams, options?: { [key: string]: any }) {
@@ -14,7 +14,7 @@ export async function register(body: API.LoginParams, options?: { [key: string]:
 
 /** 登录接口 POST /api/user/login */
 export async function login(body: API.LoginParams, options?: { [key: string]: any }) {
-  return request<API.LoginResult>('/api/user/login/', {
+  return request<API.User>('/api/user/login/', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -26,7 +26,7 @@ export async function login(body: API.LoginParams, options?: { [key: string]: an
 
 /** 退出登录接口 POST /api/user/logout */
 export async function logout(options?: { [key: string]: any }) {
-  return request<API.LogoutResult>('/api/user/logout', {
+  return request<void>('/api/user/logout', {
     method: 'POST',
     ...(options || {}),
   });

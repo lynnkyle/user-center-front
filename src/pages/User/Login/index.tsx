@@ -52,8 +52,6 @@ const Login: React.FC = () => {
         history.push(redirect || '/');
         return;
       }
-      // 如果失败去设置用户错误信息
-      setUserLoginState(user);
   };
   const {status, type: loginType} = userLoginState;
   return (
@@ -129,7 +127,7 @@ const Login: React.FC = () => {
                 自动登录
               </ProFormCheckbox>
               <a
-                href="/src/pages/User/register">
+                href="/user/register">
                 新用户注册
               </a>
               <a
