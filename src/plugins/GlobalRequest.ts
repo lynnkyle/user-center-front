@@ -5,7 +5,7 @@ import {stringify} from "querystring";
 
 const request = extend({
   credentials: 'include',
-  prefix: process.env.NODE_ENV === 'production' ? 'http://user-center-backend.lzy.cn' : undefined,
+  prefix: process.env.NODE_ENV === 'production' ? 'http://user-backend.linzeyuan.site' : undefined,
 })
 request.interceptors.request.use((url, options): any => {
   return {
